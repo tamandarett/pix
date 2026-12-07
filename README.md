@@ -1,11 +1,11 @@
-# pix-curto — Encurtador de links Pix (Tamandaré Tintas)
+# pix — Encurtador de links Pix (Tamandaré Tintas)
 
 Link curto para pagamento via PIX. O caixa gera o Pix no Gerador, o sistema
 salva o código completo numa planilha (Google) com um apelido curto, e o
 cliente recebe um link pequeno:
 
 ```
-https://tamandarett.github.io/pix-curto/?ref=ABC123
+https://tamandarett.github.io/pix/?ref=ABC123
 ```
 
 Ao abrir, esta página busca o código do apelido no Apps Script e abre a
