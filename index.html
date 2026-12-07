@@ -23,19 +23,23 @@
   <meta name="twitter:description" content="Toque aqui para conferir os dados e copiar o código PIX com segurança.">
   <meta name="twitter:image" content="https://tamandarett.github.io/pix-pagina/bannerpix.jpg">
 
-  <link rel="shortcut icon" type="image/png" href="https://tamandarett.github.io/pix-pagina/favicon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
            background: #F4F7F6; font-family: 'Inter', system-ui, sans-serif; color: #2D3748; }
     .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 32px 28px;
             max-width: 420px; width: calc(100% - 32px); text-align: center; box-sizing: border-box; }
+    .logo { width: 180px; max-width: 80%; height: auto; margin-bottom: 20px; }
     .card h2 { color: #D32F2F; font-size: 20px; margin: 0 0 8px; }
     .card p { color: #718096; font-size: 15px; line-height: 1.5; margin: 0; }
+    .spinner { width: 32px; height: 32px; margin: 4px auto 16px; border: 3px solid #FCE8E8;
+               border-top-color: #D32F2F; border-radius: 50%; animation: girar 0.8s linear infinite; }
+    @keyframes girar { to { transform: rotate(360deg); } }
   </style>
   <script>
-    // RASCUNHO — substituir SCRIPT_URL pela URL do Apps Script novo (deploy "Acesso: qualquer pessoa")
-    // quando o script for criado com o Junior na aba do Google.
     var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyXKVchMCYjFQgLywNHbwa43AZ68ehmxIbC5fN0kCRQmcqnI7ILe-Ho9MEsG7gnFHk/exec";
 
     async function redirecionar() {
@@ -69,7 +73,11 @@
 </head>
 <body>
   <div class="card">
-    <p id="carregando">Redirecionando...</p>
+    <img class="logo" src="logo-tamandare.png" alt="Tamandaré Tintas">
+    <div id="carregando">
+      <div class="spinner"></div>
+      <p>Abrindo pagamento seguro...</p>
+    </div>
     <div id="mensagem" style="display: none;">
       <h2 id="titulo"></h2>
       <p id="texto"></p>
