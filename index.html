@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento Seguro - Tamandaré Tintas</title>
+
+  <!-- Prévia do WhatsApp: o link curto mostra o banner grande -->
+  <meta property="og:title" content="Pagamento Seguro - Tamandaré Tintas">
+  <meta property="og:description" content="Toque aqui para conferir os dados e copiar o código PIX com segurança.">
+  <meta name="description" content="Toque aqui para conferir os dados e copiar o código PIX com segurança.">
+  <meta property="og:image" content="https://tamandarett.github.io/pix-pagina/bannerpix.jpg">
+  <meta property="og:image:secure_url" content="https://tamandarett.github.io/pix-pagina/bannerpix.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tamandarett.github.io/pix-curto/">
+  <meta property="og:site_name" content="Tamandaré Tintas">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pagamento Seguro - Tamandaré Tintas">
+  <meta name="twitter:description" content="Toque aqui para conferir os dados e copiar o código PIX com segurança.">
+  <meta name="twitter:image" content="https://tamandarett.github.io/pix-pagina/bannerpix.jpg">
+
+  <link rel="shortcut icon" type="image/png" href="https://tamandarett.github.io/pix-pagina/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+           background: #F4F7F6; font-family: 'Inter', system-ui, sans-serif; color: #2D3748; }
+    .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 32px 28px;
+            max-width: 420px; width: calc(100% - 32px); text-align: center; box-sizing: border-box; }
+    .card h2 { color: #D32F2F; font-size: 20px; margin: 0 0 8px; }
+    .card p { color: #718096; font-size: 15px; line-height: 1.5; margin: 0; }
+  </style>
+  <script>
+    // RASCUNHO — substituir SCRIPT_URL pela URL do Apps Script novo (deploy "Acesso: qualquer pessoa")
+    // quando o script for criado com o Junior na aba do Google.
+    var SCRIPT_URL = "https://script.google.com/macros/s/SEU_SCRIPT_ID/exec";
+
+    async function redirecionar() {
+      var params = new URLSearchParams(window.location.search);
+      var ref = params.get("ref");
+      if (!ref) return mostrar("Apelido não informado.", "Confira o link recebido e tente novamente.");
+      try {
+        var resposta = await fetch(SCRIPT_URL + "?apelido=" + encodeURIComponent(ref));
+        var dados = await resposta.json();
+        if (dados.codigo) {
+          window.location.href = "https://tamandarett.github.io/pix-pagina/?codigo=" + encodeURIComponent(dados.codigo);
+        } else if (dados.erro === "expirado") {
+          mostrar("Link expirado.", "Este link de pagamento já passou da validade de 24 horas. Peça um novo link à loja.");
+        } else {
+          mostrar("Link não encontrado.", "Confira o link recebido e tente novamente.");
+        }
+      } catch (e) {
+        mostrar("Não foi possível abrir o link.", "Verifique sua conexão e tente novamente.");
+      }
+    }
+
+    function mostrar(titulo, texto) {
+      document.getElementById("titulo").textContent = titulo;
+      document.getElementById("texto").textContent = texto;
+      document.getElementById("carregando").style.display = "none";
+      document.getElementById("mensagem").style.display = "block";
+    }
+
+    document.addEventListener("DOMContentLoaded", redirecionar);
+  </script>
+</head>
+<body>
+  <div class="card">
+    <p id="carregando">Redirecionando...</p>
+    <div id="mensagem" style="display: none;">
+      <h2 id="titulo"></h2>
+      <p id="texto"></p>
+    </div>
+  </div>
+</body>
+</html>
